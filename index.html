@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BIOVERSE is an interactive Grade 7 Science learning experience about cells and living things.">
+<title>Science Explorer | Learn Science</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brandmark">⚛️</div><div>SCIENCE EXPLORER<small>BIOVERSE.DISCOVER LIFE · EXPLORE CELLS</small></div></div>
+  <button class="mobile-menu" id="menuToggle" aria-label="Open navigation">☰ MENU</button>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="home">Home</button>
+    <button data-page="lessons">Lessons</button>
+    <button data-page="explore">Cell Explorer</button>
+    <button data-page="activities">Activities</button>
+    <button data-page="quiz">Quiz</button>
+    <button data-page="dashboard">My Dashboard</button>
+   <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+  </nav>
+</header>
+<main class="container">
+<section class="page active" id="home">
+  <div class="hero">
+    <div><div class="eyebrow">A little world inside every living thing</div><h1>Discover Life.<br><span style="color:var(--lime)">Explore Cells.</span></h1>
+    <p>Welcome to BIOVERSE! Explore the building blocks of life through bite-sized lessons, interactive cell discoveries, and fun science challenges.</p>
+    <div class="hero-actions"><button class="btn light" data-go="lessons">Start learning →</button><button class="btn outline" style="color:white;border-color:#71918b" data-go="explore">Explore a cell</button></div></div>
+    <div class="hero-art" aria-label="Decorative illustration of a cell"><div class="orb"><div class="orbcore"></div><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><i class="dot d4"></i></div></div>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">Your learning journey</div><h2>Explore the world of cells</h2><p class="muted">Choose a path and start discovering.</p></div></div>
+  <div class="grid">
+    <article class="card feature-card" data-go="lessons"><div class="iconbox">📚</div><h3>Learn the basics</h3><p>Understand what cells are and why they are important to living things.</p></article>
+    <article class="card feature-card" data-go="explore"><div class="iconbox">🔬</div><h3>Explore cell parts</h3><p>Discover organelles and learn how each part helps a cell work.</p></article>
+    <article class="card feature-card" data-go="activities"><div class="iconbox">🧩</div><h3>Try an activity</h3><p>Practice identifying cell structures and comparing cell types.</p></article>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">Keep going</div><h2>Your progress at a glance</h2></div><button class="btn outline small" data-go="dashboard">View dashboard</button></div>
+  <div class="stats"><div class="stat"><strong id="homeLessons">0/5</strong><span>Lessons completed</span></div><div class="stat"><strong id="homeScore">0%</strong><span>Best quiz score</span></div><div class="stat"><strong id="homeBadges">0</strong><span>Badges earned</span></div><div class="stat"><strong id="homePoints">0</strong><span>Learning points</span></div></div>
+</section>
+
+<section class="page" id="lessons">
+  <div class="eyebrow">Learning modules · Grade 7 Science</div><h1 style="font-size:48px">Build your cell knowledge.</h1><p class="muted">Read each short lesson, then mark it complete to update your learning progress.</p>
+  <div class="lesson-list" id="lessonList"></div>
+  <div class="callout" style="margin-top:20px"><strong>Learning tip:</strong> Draw a cell in your notebook and label the parts as you study. Explaining each part in your own words helps you remember it.</div>
+</section>
+
+<section class="page" id="explore">
+  <div class="eyebrow">Interactive discovery lab</div><h1 style="font-size:48px">Inside the cell.</h1><p class="muted">Select a cell structure in the illustration or choose an organelle below it.</p>
+  <div class="tabs"><button class="btn active" data-cell="animal">Animal cell</button><button class="btn" data-cell="plant">Plant cell</button></div>
+  <div class="explorer">
+    <div class="cell-stage">
+      <svg class="cell-svg" viewBox="0 0 520 390" role="img" aria-label="Illustration of a cell with selectable structures">
+        <defs><linearGradient id="cyto" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#a9e8c6"/><stop offset="1" stop-color="#55b99d"/></linearGradient><linearGradient id="nuc" x1="0" x2="1"><stop stop-color="#f6b0a2"/><stop offset="1" stop-color="#d86e85"/></linearGradient></defs>
+        <rect id="plantWall" x="28" y="25" width="464" height="340" rx="75" fill="#b8d98b" stroke="#719d54" stroke-width="12" style="display:none"/>
+        <rect id="plantMem" x="42" y="39" width="436" height="312" rx="65" fill="#d8f0bd" stroke="#72b98a" stroke-width="7" style="display:none"/>
+        <ellipse id="animalMem" cx="260" cy="195" rx="224" ry="158" fill="url(#cyto)" stroke="#168c7b" stroke-width="10"/>
+        <ellipse cx="250" cy="192" rx="65" ry="57" fill="url(#nuc)" stroke="#a94e70" stroke-width="5" class="hotspot" data-org="Nucleus"/>
+        <circle cx="261" cy="190" r="20" fill="#9c456f" class="hotspot" data-org="Nucleus"/>
+        <g class="hotspot" data-org="Mitochondria"><ellipse cx="120" cy="130" rx="42" ry="19" fill="#f3b95c" stroke="#bd8740" stroke-width="4" transform="rotate(-25 120 130)"/><path d="M88 139q12-30 25-5t27-10" fill="none" stroke="#a66a30" stroke-width="4"/></g>
+        <g class="hotspot" data-org="Mitochondria"><ellipse cx="373" cy="265" rx="39" ry="17" fill="#f3b95c" stroke="#bd8740" stroke-width="4" transform="rotate(25 373 265)"/><path d="M343 265q15-25 25-4t25-5" fill="none" stroke="#a66a30" stroke-width="4"/></g>
+        <g class="hotspot" data-org="Ribosomes"><circle cx="177" cy="250" r="7" fill="#395c92"/><circle cx="195" cy="267" r="6" fill="#395c92"/><circle cx="315" cy="119" r="7" fill="#395c92"/><circle cx="330" cy="136" r="6" fill="#395c92"/><circle cx="145" cy="200" r="6" fill="#395c92"/></g>
+        <g class="hotspot" data-org="Vacuole"><ellipse id="vacuole" cx="390" cy="170" rx="35" ry="25" fill="#9bd8ed" stroke="#4e9cba" stroke-width="4"/></g>
+        <g class="hotspot" data-org="Cell Membrane"><path d="M53 190 Q65 40 260 37 Q455 40 467 190 Q455 350 260 353 Q65 350 53 190" fill="none" stroke="transparent" stroke-width="18"/></g>
+        <g id="chloroplasts" style="display:none" class="hotspot" data-org="Chloroplast"><ellipse cx="115" cy="260" rx="36" ry="17" fill="#6cae54" stroke="#477f3d" stroke-width="4"/><path d="M90 260h50m-43-8 36 16" stroke="#d5ef9a" stroke-width="3"/><ellipse cx="400" cy="95" rx="35" ry="16" fill="#6cae54" stroke="#477f3d" stroke-width="4"/></g>
+        <g id="cellWallLabel" style="display:none"><text x="260" y="18" text-anchor="middle" fill="#4b783d" font-size="13" font-weight="bold">CELL WALL</text></g>
+      </svg>
+    </div>
+    <div class="info-panel">
+      <div class="eyebrow">Selected structure</div><h2 id="orgTitle">Nucleus</h2><p id="orgDescription">The nucleus contains genetic material (DNA) and directs many of the cell's activities. It is often called the control center of the cell.</p>
+      <div class="callout"><strong>Think about it:</strong><br><span id="orgFact">If the cell were a school, the nucleus would be like the principal's office because it helps direct activities.</span></div>
+      <div class="organelle-list" id="organelleList"></div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:12px;margin-top:12px">Learning illustration: simplified and not drawn to scale. Selectable structures are intended for introductory exploration.</p>
+</section>
+
+<section class="page" id="activities">
+  <div class="eyebrow">Practice what you learned</div><h1 style="font-size:48px">Science activity zone.</h1><p class="muted">Try these short challenges. Each activity gives instant feedback.</p>
+  <div class="grid" style="margin-top:22px">
+    <article class="card"><div class="iconbox">🌱</div><h3>Plant or animal?</h3><p>Which structure is found in plant cells but not animal cells?</p><div style="margin-top:15px" id="plantActivity"><button class="answer" data-activity="wrong">Mitochondria</button><button class="answer" data-activity="right">Chloroplast</button><button class="answer" data-activity="wrong">Cell membrane</button></div><p id="plantFeedback" aria-live="polite"></p></article>
+    <article class="card"><div class="iconbox">🧠</div><h3>Match the function</h3><p>Which organelle is mainly responsible for making proteins?</p><div style="margin-top:15px" id="matchActivity"><button class="answer" data-match="wrong">Vacuole</button><button class="answer" data-match="right">Ribosome</button><button class="answer" data-match="wrong">Nucleus</button></div><p id="matchFeedback" aria-live="polite"></p></article>
+    <article class="card"><div class="iconbox">🔎</div><h3>Think like a scientist</h3><p>Why are cells called the basic units of life?</p><button class="btn small" id="revealThink">Reveal explanation</button><p class="hide" id="thinkAnswer" style="margin-top:14px">All living things are made of one or more cells, and cells carry out the basic processes needed for life.</p></article>
+  </div>
+</section>
+
+<section class="page" id="quiz">
+  <div class="eyebrow" style="text-align:center">Test your understanding</div><h1 style="font-size:48px;text-align:center">The cell challenge.</h1><p class="muted" style="text-align:center">Answer 8 questions and see how much you have learned.</p>
+  <div class="quiz-box" id="quizBox">
+    <div class="quiz-top"><span id="questionCount">QUESTION 1 OF 8</span><span id="liveScore">⭐ 0 points</span></div>
+    <div class="progress"><span id="quizProgress" style="width:12.5%"></span></div>
+    <h2 id="questionText" style="font-size:25px;margin-top:24px">What is the basic unit of life?</h2>
+    <div id="answers"></div><div id="quizFeedback" aria-live="polite"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="btn" id="nextQuestion" disabled>Next question →</button></div>
+  </div>
+</section>
+
+<section class="page" id="dashboard">
+  <div class="eyebrow">Your personal learning space</div><h1 style="font-size:48px">Explorer dashboard.</h1><p class="muted">Your progress is saved in this browser on this device.</p>
+  <div class="stats"><div class="stat"><strong id="dashLessons">0/5</strong><span>Lessons completed</span></div><div class="stat"><strong id="dashScore">—</strong><span>Best quiz score</span></div><div class="stat"><strong id="dashBadges">0/5</strong><span>Badges earned</span></div><div class="stat"><strong id="dashPoints">0</strong><span>Learning points</span></div></div>
+  <div class="dashboard-grid" style="margin-top:18px">
+    <div class="card"><div class="section-head" style="margin:0 0 15px"><div><h3>Learning progress</h3><p class="muted" style="font-size:13px">Complete lessons and quizzes to grow your progress.</p></div></div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:8px"><span>Overall completion</span><span id="progressLabel">0%</span></div><div class="progress"><span id="overallProgress" style="width:0%"></span></div><h3 style="margin-top:25px">Recent activity</h3><div id="activityLog"><p class="muted" style="font-size:13px">Your learning activity will appear here.</p></div></div>
+    <div class="card"><h3>Achievement collection</h3><p class="muted" style="font-size:13px">Earn badges as you explore.</p><div class="badge-grid" id="badgeGrid"></div></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>Learning data</h3><p class="muted" style="font-size:13px">This prototype stores progress locally in your browser. It does not create student accounts or send data to a teacher.</p><button class="btn outline small" id="resetProgress">Reset my progress</button></div>
+</section>
+</main>
+<footer class="footer"><strong>Science Explorer</strong> · Bioverse. Discover Life. Explore Cells.<br>Supplementary Grade 7 Science learning prototype · Learn with curiosity.</footer>
+</div>
+<script src="script.js" defer></script>
+</body>
+</html>
